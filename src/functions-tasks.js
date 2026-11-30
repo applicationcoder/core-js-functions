@@ -88,8 +88,10 @@ function getPowerFunction(exponent) {
  *   getPolynom(8)     => y = 8
  *   getPolynom()      => null
  */
-function getPolynom(/* ...coefficients */) {
-  throw new Error('Not implemented');
+function getPolynom(...coefficients) {
+  return coefficients.length
+    ? (x) => coefficients.reduce((acc, c) => acc * x + c, 0)
+    : null;
 }
 
 /**
