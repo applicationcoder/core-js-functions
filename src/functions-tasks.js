@@ -177,8 +177,22 @@ function retry(func, attempts) {
  * cos(3.141592653589793) ends
  *
  */
-function logger(/* func, logFunc */) {
-  throw new Error('Not implemented');
+function logger(func, logFunc) {
+  return (...args) => {
+    const formattedArgs = args
+      .map((arg) =>
+        typeof arg === 'object' && arg !== null ? JSON.stringify(arg) : arg
+      )
+      .join(',');
+
+    const callSignature = `${func.name}(${formattedArgs})`;
+
+    logFunc(`${callSignature} starts`);
+    const result = func.apply(this, args);
+    logFunc(`${callSignature} ends`);
+
+    return result;
+  };
 }
 
 /**
@@ -195,8 +209,8 @@ function logger(/* func, logFunc */) {
  *   partialUsingArguments(fn, 'a','b','c')('d') => 'abcd'
  *   partialUsingArguments(fn, 'a','b','c','d')() => 'abcd'
  */
-function partialUsingArguments(/* fn, ...args */) {
-  throw new Error('Not implemented');
+function partialUsingArguments(fn, ...args) {
+  return (...nextArgs) => fn(...args, ...nextArgs);
 }
 
 /**
