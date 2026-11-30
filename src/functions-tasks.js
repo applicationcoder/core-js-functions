@@ -33,7 +33,8 @@ function getCurrentFunctionName() {
  *
  */
 function getFunctionBody(func) {
-  return func.toString();
+  const emptyString = '';
+  return func ? func.toString() : emptyString;
 }
 
 /**
