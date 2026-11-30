@@ -89,9 +89,11 @@ function getPowerFunction(exponent) {
  *   getPolynom()      => null
  */
 function getPolynom(...coefficients) {
-  return coefficients.length
-    ? (x) => coefficients.reduce((acc, c) => acc * x + c, 0)
-    : null;
+  if (coefficients.length === 0) {
+    return null;
+  }
+
+  return (x) => coefficients.reduce((acc, coeff) => acc * x + coeff, 0);
 }
 
 /**
